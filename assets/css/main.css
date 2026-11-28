@@ -880,7 +880,7 @@ a.index__row { color: inherit; }
 .clients { text-align: right; }
 .clients p { color: var(--muted); margin-bottom: 0.6rem; }
 .clients ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem 1.2rem; max-width: 30ch; margin-left: auto; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; }
-.nav__logo { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.06em; }
+.nav__logo { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.03em; }
 
 /* projects page */
 .page-hero { padding: clamp(120px, 14vw, 220px) var(--gutter) clamp(32px, 4vw, 64px); }
@@ -914,3 +914,24 @@ a.index__row { color: inherit; }
 }
 .hero__name .line { width: fit-content; }
 .nav__logo span { color: inherit; }
+
+/* ==========================================================================
+   19. iPhone mockup (from the Figma file): the screen sits under the frame
+   ========================================================================== */
+.phone {
+  aspect-ratio: 663 / 1356; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.32));
+}
+.phone::after {
+  content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: url(../mockup/iphone.webp) center / 100% 100% no-repeat;
+}
+.phone .phone__screen {
+  position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%;
+  border-radius: 13.5% / 6.2%; overflow: hidden; background: #000;
+}
+.scroll-hint { display: none !important; }
+.about__portrait img.portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.plain-shot--3 { grid-template-columns: 0.62fr 1fr 1.5fr; align-items: end; }
+.plain-shot--3 .phone { width: 100%; }
+@media (max-width: 760px) { .plain-shot--3 { grid-template-columns: 1fr 1fr; } .plain-shot--3 > figure:last-child { grid-column: 1 / -1; } }

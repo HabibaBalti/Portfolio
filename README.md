@@ -50,7 +50,9 @@ window.SITE = {
 };
 ```
 
-Your photo: save it as `assets/me/portrait.jpg` (4:5, about 1200 × 1500). It replaces the "hb" placeholder in About automatically.
+Your photo lives in `assets/me/portrait.webp` (4:5). Replace that file to change it.
+
+The iPhone mockup comes from your Figma file and lives in `assets/mockup/iphone.webp`. Every phone on the site uses it: the screen image sits underneath the frame.
 
 ## 3. Edit text or swap screens
 
