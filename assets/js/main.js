@@ -42,7 +42,7 @@
         a.textContent = email;
         a.href = `mailto:${email}`;
       } else {
-        a.textContent = socials[0] ? `Say hello on ${socials[0].label}` : 'Say hello';
+        a.textContent = 'Get in touch ↗';
         a.href = primary;
         external(a);
       }
@@ -280,16 +280,17 @@
 
     let size = 0;
     let box = { cx: 0, cy: 0, w: 0, h: 0 };
+    const firstLine = $('.line--1', name) || name; // drift over "Habiba", never over the intro text
     const measure = () => {
       size = lens.offsetWidth;
       const hr = hero.getBoundingClientRect();
-      const nr = name.getBoundingClientRect();
+      const nr = firstLine.getBoundingClientRect();
       box = { cx: nr.left - hr.left + nr.width / 2, cy: nr.top - hr.top + nr.height / 2, w: nr.width, h: nr.height };
       if (chromium && buildLensMap(size)) lens.classList.add('is-refract');
     };
     measure();
-    lensState.x = lensState.tx = box.cx - box.w * 0.18;
-    lensState.y = lensState.ty = box.cy - box.h * 0.2;
+    lensState.x = lensState.tx = box.cx + box.w * 0.2;
+    lensState.y = lensState.ty = box.cy;
     window.addEventListener('resize', () => { clearTimeout(measure.t); measure.t = setTimeout(measure, 200); });
 
     const render = (stretch = 0, angle = 0) => {
@@ -327,7 +328,7 @@
       if (lensState.auto) {
         const t = now / 1000;
         lensState.tx = box.cx + Math.sin(t * 0.42) * box.w * 0.36;
-        lensState.ty = box.cy + Math.sin(t * 0.71 + 1.2) * box.h * 0.26;
+        lensState.ty = box.cy + Math.sin(t * 0.71 + 1.2) * box.h * 0.12;
       }
       const ease = lensState.auto ? 0.04 : 0.13;
       const px = lensState.x;
