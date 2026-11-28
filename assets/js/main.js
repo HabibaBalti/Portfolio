@@ -60,6 +60,15 @@
       });
     });
     $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+    const cv = (SITE.cv || '').trim();
+    $$('[data-cv]').forEach((a) => {
+      if (cv) { a.href = cv; external(a); } else a.hidden = true;
+    });
+    const status = (SITE.status || '').trim();
+    $$('[data-status]').forEach((el) => {
+      const t = $('[data-status-text]', el);
+      if (status && t) t.textContent = status; else el.hidden = true;
+    });
   }
 
   /* 2. Image slots: real screenshots replace mockups when present ---------- */
@@ -475,20 +484,27 @@
       });
     });
 
-    // approach: pinned horizontal track
+    // pinned horizontal tracks (web showcase)
     mm.add('(min-width: 761px)', () => {
-      const pin = $('.approach__pin');
-      const track = $('.approach__track');
-      if (!pin || !track) return;
-      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: pin, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
-      });
-      $$('.step__num', track).forEach((n) => {
-        gsap.from(n, { yPercent: 40, ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: () => `+=${dist()}`, scrub: true } });
+      $$('[data-hscroll]').forEach((pin) => {
+        const track = $('[data-hscroll-track]', pin);
+        if (!track) return;
+        const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+        gsap.to(track, {
+          x: () => -dist(), ease: 'none',
+          scrollTrigger: { trigger: pin, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+        });
       });
     });
+
+    // approach steps rise in sequence
+    const steps = $$('.step');
+    if (steps.length) {
+      gsap.from(steps, {
+        y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08,
+        scrollTrigger: { trigger: steps[0].parentElement, start: 'top 85%', once: true },
+      });
+    }
 
     // case-study cover zooms out as it enters
     $$('.case-cover__frame .stage, .case-cover__frame .shot__img').forEach((el) => {
@@ -615,8 +631,20 @@
     });
   }
 
+  /* 15. Before / after compare --------------------------------------------- */
+  function initCompare() {
+    $$('.compare').forEach((c) => {
+      const input = $('input', c);
+      if (!input) return;
+      const set = () => c.style.setProperty('--pos', `${input.value}%`);
+      input.addEventListener('input', set);
+      set();
+    });
+  }
+
   /* Boot ----------------------------------------------------------------------- */
   fillConfig();
+  initCompare();
   initShots();
   initThemes();
 
