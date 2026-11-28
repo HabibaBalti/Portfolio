@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Habiba Balti</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { --bone: #edeae3; --ink: #0d0d0d; --accent: #ff5a1f; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; overflow: hidden; padding: 24px;
+      background: var(--bone); color: var(--ink);
+      font-family: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .blob { position: fixed; inset: 0; z-index: -1; filter: blur(70px); opacity: .85; }
+    .blob span { position: absolute; border-radius: 50%; mix-blend-mode: multiply; }
+    .blob span:nth-child(1) { width: 50vw; height: 50vw; left: 8vw; top: 20vh; background: #ff8a4c; }
+    .blob span:nth-child(2) { width: 40vw; height: 40vw; right: 8vw; top: 10vh; background: #b9a7ff; }
+    main { text-align: center; }
+    h1 { font-size: clamp(7rem, 34vw, 30rem); font-weight: 700; letter-spacing: -0.08em; line-height: .8; margin: 0; }
+    p { font-size: clamp(1.1rem, 2vw, 1.6rem); letter-spacing: -0.02em; margin: 1.2em 0 2em; }
+    em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+    a { display: inline-block; padding: 16px 26px; border-radius: 999px; background: var(--ink); color: var(--bone); text-decoration: none;
+        font-family: ui-monospace, Menlo, monospace; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+    a:hover { background: var(--accent); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="blob" aria-hidden="true"><span></span><span></span></div>
+  <main>
+    <h1>404</h1>
+    <p>This page slipped through the <em>glass.</em></p>
+    <a href="/Portfolio/">Back to the portfolio</a>
+  </main>
+</body>
+</html>
