@@ -1,6 +1,6 @@
-# Habiba Balti — Portfolio
+# Portfolio
 
-Portfolio for a Product Designer working across mobile apps and web. Static HTML/CSS/JS — no build step, ready for GitHub Pages.
+Portfolio for a Product Designer working across mobile apps and web. Static HTML/CSS/JS: no build step, ready for GitHub Pages.
 
 **Live (after enabling Pages):** https://habibabalti.github.io/Portfolio/
 
@@ -8,20 +8,21 @@ Portfolio for a Product Designer working across mobile apps and web. Static HTML
 
 | Page | File |
 | --- | --- |
-| Home — hero, intro, Mobile apps, Web platforms, index of all projects, approach, about, contact | `index.html` |
-| Wardrobe App in Liquid Glass — iOS 27 + iPhone Duo | `work/liquid-glass.html` |
-| Complaint App — AI-assisted iOS app, 0→1 | `work/complaint-app.html` |
-| IKEA Repair Assistant — iPhone, iPad, desktop | `work/ikea.html` |
-| H&M, Kiabi, Mondial Tissus, Furlan Marri, MOEA, Garanty — web platforms | `work/hm.html`, `work/kiabi.html`, `work/mondial-tissus.html`, `work/furlan-marri.html`, `work/moea.html`, `work/garanty.html` |
+| Home: hero, intro, Mobile apps, Brand websites, approach, about, contact | `index.html` |
+| Projects list with Apps / Web filters | `projects.html` |
+| Wardrobe App in Liquid Glass: iOS 27 + iPhone Duo | `work/liquid-glass.html` |
+| Complaint App: AI-assisted iOS app, 0→1 | `work/complaint-app.html` |
+| IKEA Repair Assistant: iPhone, iPad, desktop | `work/ikea.html` |
+| H&M, Kiabi, Mondial Tissus, Furlan Marri, MOEA, Garanty: brand websites | `work/hm.html`, `work/kiabi.html`, `work/mondial-tissus.html`, `work/furlan-marri.html`, `work/moea.html`, `work/garanty.html` |
 | Not found page | `404.html` |
 
 All screens are real exports from the Figma files, stored as WebP in `assets/work/<project>/`.
 
 Design and interaction details:
 
-- **Liquid-glass lens** in the hero that bends the name behind it (real refraction in Chrome and Edge, frosted glass elsewhere).
+- **Liquid-glass lens** in the hero that bends the headline behind it (real refraction in Chrome and Edge, frosted glass elsewhere).
 - Preloader, page-curtain transitions, inertial smooth scroll (Lenis), split-text reveals, film grain.
-- Stacking app cards, a pinned horizontal web showcase, and an index with hover previews.
+- Stacking app cards, a pinned horizontal web showcase, and a filterable projects list with hover previews.
 - Browser frames that **scroll through the full page on hover**; click any web screenshot to open it full size.
 - A **before/after slider** comparing the original app with the Liquid Glass redesign.
 - Responsive layouts. With *Reduce motion* turned on, or JavaScript off, the site is static and everything stays readable.
@@ -33,12 +34,12 @@ Design and interaction details:
 3. Set **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
 4. After a minute the site is live at `https://habibabalti.github.io/Portfolio/`.
 
-## 2. Add your details — `assets/js/config.js`
+## 2. Add your details: `assets/js/config.js`
 
 ```js
 window.SITE = {
   status: 'Open to new opportunities',           // green dot in the hero; '' hides it
-  cv: 'assets/Habiba-Balti-CV.pdf',              // add your PDF to assets/ — '' hides the CV buttons
+  cv: 'assets/Habiba-Balti-CV.pdf',              // add your PDF to assets/: '' hides the CV buttons
   email: 'you@example.com',                      // '' hides it
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/…' },

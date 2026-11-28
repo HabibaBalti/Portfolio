@@ -1,5 +1,5 @@
 /* --------------------------------------------------------------------------
-   Habiba Balti — portfolio interactions
+   Habiba Balti: portfolio interactions
    GSAP + ScrollTrigger + Lenis (vendored in assets/vendor).
    Everything degrades gracefully: without JS, without the libraries, or with
    "reduce motion" turned on, the content is fully readable and static.
@@ -225,7 +225,7 @@
   }
 
   /* 7. Liquid glass lens ---------------------------------------------------- */
-  // Builds a displacement map so the lens bends whatever is behind it — a nod to
+  // Builds a displacement map so the lens bends whatever is behind it: a nod to
   // the Liquid Glass work. True refraction runs in Chromium; other browsers get
   // a frosted-glass version of the same lens.
   function buildLensMap(size) {
@@ -389,19 +389,19 @@
     const tl = gsap.timeline();
     tl.to(counter, {
       v: 100,
-      duration: 2.4,
+      duration: 1.6,
       ease: 'power3.inOut',
       onUpdate: () => { if (count) count.textContent = String(Math.round(counter.v)).padStart(3, '0'); },
     }, 0)
-      .to(bar, { scaleX: 1, duration: 2.4, ease: 'power3.inOut' }, 0);
+      .to(bar, { scaleX: 1, duration: 1.6, ease: 'power3.inOut' }, 0);
     if (stack && steps > 1) {
       for (let i = 1; i < steps; i++) {
-        tl.to(stack, { yPercent: (-100 / steps) * i, duration: 0.6, ease: 'expo.inOut' }, 0.2 + i * 0.55);
+        tl.to(stack, { yPercent: (-100 / steps) * i, duration: 0.6, ease: 'expo.inOut' }, 0.1 + i * 0.4);
       }
     }
-    tl.to(pre, { yPercent: -100, duration: 1.15, ease: 'expo.inOut' }, 2.55)
+    tl.to(pre, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 1.75)
       .add(() => { pre.remove(); if (lenis) lenis.start(); })
-      .add(heroIn(), 2.95);
+      .add(heroIn(), 2.05);
   }
 
   /* 9. Scroll choreography -------------------------------------------------- */
@@ -459,8 +459,9 @@
     // hero: the name pulls apart as you leave
     if ($('.hero')) {
       const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.hero__name .line--1', { xPercent: -9, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero__name .line--2 .hero__last', { xPercent: 12, ease: 'none', scrollTrigger: { ...st } });
+      gsap.to('.hero__name .line--1', { xPercent: -6, ease: 'none', scrollTrigger: st });
+      gsap.to('.hero__name .line--2', { xPercent: 5, ease: 'none', scrollTrigger: { ...st } });
+      gsap.to('.hero__name .line--3', { xPercent: -3, ease: 'none', scrollTrigger: { ...st } });
       gsap.to('.hero__blob', { yPercent: 35, ease: 'none', scrollTrigger: { ...st } });
     }
 
@@ -576,7 +577,8 @@
     const yTo = gsap.quickTo(preview, 'y', { duration: 0.7, ease: 'power3' });
     let warmed = false;
     list.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
-    rows.forEach((row, i) => {
+    rows.forEach((row, n) => {
+      const i = row.dataset.i ? Number(row.dataset.i) : n;
       row.addEventListener('pointerenter', () => {
         track.style.transform = `translateY(${-i * 100}%)`;
         preview.classList.add('is-visible');
@@ -643,9 +645,23 @@
     });
   }
 
+  /* 16. Project filters --------------------------------------------------- */
+  function initFilters() {
+    const buttons = $$('.filters [data-filter]');
+    if (!buttons.length) return;
+    const items = $$('.index li[data-type]');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((li) => { li.hidden = f !== 'all' && li.dataset.type !== f; });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }));
+  }
+
   /* Boot ----------------------------------------------------------------------- */
   fillConfig();
   initCompare();
+  initFilters();
   initShots();
   initThemes();
 

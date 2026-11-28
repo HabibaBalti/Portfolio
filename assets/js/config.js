@@ -1,5 +1,5 @@
 /* --------------------------------------------------------------------------
-   Your details — edit this file, every page picks it up.
+   Your details: edit this file, every page picks it up.
    - email: leave '' to hide it; the "Let's talk" button then links to your
      first social profile below.
    - cv: when set, a "Download CV" button appears in the hero and contact.
