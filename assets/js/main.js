@@ -696,6 +696,28 @@
     });
   }
 
+  /* 18. Touch devices: brand mockups scroll by themselves on the home page ---- */
+  function initAutoScroll() {
+    if (reduceMotion || !matchMedia('(hover: none)').matches) return;
+    const imgs = $$('.web-show .browser2__view img, .web-show .phone--scroll .phone__screen > img.screen');
+    if (!imgs.length) return;
+    const measure = (img) => {
+      const dist = Math.max(0, img.offsetHeight - img.parentElement.clientHeight);
+      img.style.setProperty('--dist', `${dist}px`);
+      img.style.setProperty('--dur', `${Math.min(22, Math.max(8, dist / 90)).toFixed(1)}s`);
+    };
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalHeight) measure(img);
+      else img.addEventListener('load', () => measure(img), { once: true });
+    });
+    window.addEventListener('resize', () => imgs.forEach(measure));
+    // only animate the cards that are on screen
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.style.setProperty('--play', e.isIntersecting ? 'running' : 'paused'));
+    }, { rootMargin: '0px 120px' });
+    $$('.web-show .webcard').forEach((c) => io.observe(c));
+  }
+
   /* 16. Project filters --------------------------------------------------- */
   function initFilters() {
     const buttons = $$('.filters [data-filter]');
@@ -714,6 +736,7 @@
   initCompare();
   initFilters();
   initHScroll();
+  initAutoScroll();
   initShots();
   initThemes();
 

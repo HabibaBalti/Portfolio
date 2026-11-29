@@ -976,3 +976,26 @@ a.index__row { color: inherit; }
 }
 
 .contact .contact__lead { margin-top: 1.4rem; }
+
+/* ==========================================================================
+   21. Touch devices: brand website mockups on the home page scroll by themselves
+   (project pages stay static; desktop keeps scroll on hover)
+   ========================================================================== */
+@media (hover: none) {
+  .web-show .browser2__view img,
+  .web-show .phone--scroll .phone__screen > img.screen {
+    transition: none;
+    will-change: transform;
+    animation: autoscroll var(--dur, 12s) ease-in-out infinite;
+    animation-play-state: var(--play, paused);
+  }
+}
+@keyframes autoscroll {
+  0%, 10% { transform: translateY(0); }
+  45%, 55% { transform: translateY(calc(var(--dist, 0px) * -1)); }
+  90%, 100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-show .browser2__view img,
+  .web-show .phone--scroll .phone__screen > img.screen { animation: none !important; }
+}
