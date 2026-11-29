@@ -999,3 +999,6 @@ a.index__row { color: inherit; }
   .web-show .browser2__view img,
   .web-show .phone--scroll .phone__screen > img.screen { animation: none !important; }
 }
+
+/* no glass ball on phones and tablets */
+@media (hover: none), (max-width: 1024px) { .lens { display: none !important; } }

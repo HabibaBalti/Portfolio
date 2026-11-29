@@ -274,6 +274,7 @@
     const lens = $('.lens');
     const name = $('.hero__name');
     if (!hero || !lens || !name) return;
+    if (matchMedia("(hover: none), (max-width: 1024px)").matches) return; // no glass ball on phones and tablets
 
     const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
     const chromium = brands.some((b) => /Chromium|Google Chrome|Microsoft Edge|Opera|Brave/i.test(b.brand));
