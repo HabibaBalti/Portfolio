@@ -10,11 +10,10 @@ window.SITE = {
   status: 'Open to new opportunities',
   // Link to your CV (e.g. 'assets/Habiba-Balti-CV.pdf' once you add the file, or a Google Drive link). '' hides the button.
   cv: '',
-  email: '', // e.g. 'hello@habibabalti.com'
+  email: 'baltihabiba123@gmail.com',
   socials: [
     { label: 'LinkedIn', url: '' }, // e.g. 'https://www.linkedin.com/in/your-handle'
     { label: 'Behance', url: '' },
     { label: 'Dribbble', url: '' },
-    { label: 'GitHub', url: 'https://github.com/HabibaBalti' },
   ],
 };

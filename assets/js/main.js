@@ -30,7 +30,7 @@
   function fillConfig() {
     const email = (SITE.email || '').trim();
     const socials = (SITE.socials || []).filter((s) => s && s.url);
-    const primary = email ? `mailto:${email}` : (socials[0] && socials[0].url) || 'https://github.com/HabibaBalti';
+    const primary = email ? `mailto:${email}` : (socials[0] && socials[0].url) || '#contact';
     const external = (a) => { a.target = '_blank'; a.rel = 'noopener'; };
 
     $$('[data-contact-link]').forEach((a) => {
@@ -350,7 +350,7 @@
     const chars = $$('.hero__name .c');
     if (chars.length) tl.from(chars, { yPercent: 118, rotate: 6, stagger: 0.05 }, 0);
     const words = $$('[data-split="intro"] .w');
-    if (words.length) tl.from(words, { yPercent: 115, stagger: 0.07 }, 0);
+    if (words.length) tl.from(words, { yPercent: 140, stagger: 0.07 }, 0);
     const fades = $$('[data-intro]');
     if (fades.length) tl.from(fades, { y: 28, opacity: 0, stagger: 0.07, duration: 1.2 }, 0.35);
     if ($('.lens')) tl.to(lensState, { scale: 1, duration: 1.6, ease: 'elastic.out(1, 0.55)' }, 0.7);
@@ -418,7 +418,7 @@
     $$('[data-split="words"]').forEach((el) => {
       const words = splitWords(el);
       gsap.from(words, {
-        yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: 0.06,
+        yPercent: 140, duration: 1.3, ease: 'expo.out', stagger: 0.06,
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
       });
     });
@@ -645,6 +645,57 @@
     });
   }
 
+  /* 17. Horizontal scroller (brand websites) -------------------------------- */
+  function initHScroll() {
+    $$('[data-hs]').forEach((track) => {
+      const controls = track.parentElement.querySelector('[data-hs-controls]');
+      const bar = controls && $('.hs-progress span', controls);
+      const prev = controls && $('[data-hs-prev]', controls);
+      const next = controls && $('[data-hs-next]', controls);
+      const max = () => Math.max(1, track.scrollWidth - track.clientWidth);
+      const update = () => {
+        const p = track.scrollLeft / max();
+        if (bar) bar.style.transform = `scaleX(${Math.max(0.08, Math.min(1, p))})`;
+        if (prev) prev.disabled = track.scrollLeft < 4;
+        if (next) next.disabled = track.scrollLeft > max() - 4;
+      };
+      const step = () => {
+        const c = track.firstElementChild;
+        return c ? c.getBoundingClientRect().width + 24 : track.clientWidth * 0.8;
+      };
+      if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      // drag to scroll with a mouse (touch and trackpads scroll natively)
+      let down = false;
+      let moved = false;
+      let startX = 0;
+      let startLeft = 0;
+      track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
+        if (moved) track.scrollLeft = startLeft - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!down) return;
+        down = false;
+        requestAnimationFrame(() => track.classList.toggle('is-dragging', false));
+      });
+      track.addEventListener('click', (e) => {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
+      track.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+  }
+
   /* 16. Project filters --------------------------------------------------- */
   function initFilters() {
     const buttons = $$('.filters [data-filter]');
@@ -662,6 +713,7 @@
   fillConfig();
   initCompare();
   initFilters();
+  initHScroll();
   initShots();
   initThemes();
 

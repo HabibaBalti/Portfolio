@@ -22,7 +22,7 @@ Design and interaction details:
 
 - **Liquid-glass lens** in the hero that bends the headline behind it (real refraction in Chrome and Edge, frosted glass elsewhere).
 - Preloader, page-curtain transitions, inertial smooth scroll (Lenis), split-text reveals, film grain.
-- Stacking app cards, a pinned horizontal web showcase, and a filterable projects list with hover previews.
+- Stacking app cards, a horizontally scrollable brand websites row (swipe, shift-scroll, drag or arrows), and a filterable projects list with hover previews.
 - Browser frames that **scroll through the full page on hover**; click any web screenshot to open it full size.
 - A **before/after slider** comparing the original app with the Liquid Glass redesign.
 - Responsive layouts. With *Reduce motion* turned on, or JavaScript off, the site is static and everything stays readable.
@@ -40,12 +40,11 @@ Design and interaction details:
 window.SITE = {
   status: 'Open to new opportunities',           // green dot in the hero; '' hides it
   cv: 'assets/Habiba-Balti-CV.pdf',              // add your PDF to assets/: '' hides the CV buttons
-  email: 'you@example.com',                      // '' hides it
+  email: 'baltihabiba123@gmail.com',             // Let's talk and the contact link open this
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/…' },
     { label: 'Behance',  url: '' },              // empty = hidden
     { label: 'Dribbble', url: '' },
-    { label: 'GitHub',   url: 'https://github.com/HabibaBalti' },
   ],
 };
 ```

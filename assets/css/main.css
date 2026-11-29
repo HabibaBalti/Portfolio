@@ -935,3 +935,44 @@ a.index__row { color: inherit; }
 .plain-shot--3 { grid-template-columns: 0.62fr 1fr 1.5fr; align-items: end; }
 .plain-shot--3 .phone { width: 100%; }
 @media (max-width: 760px) { .plain-shot--3 { grid-template-columns: 1fr 1fr; } .plain-shot--3 > figure:last-child { grid-column: 1 / -1; } }
+
+/* ==========================================================================
+   20. Round 5: nav, descenders, horizontal brand scroller
+   ========================================================================== */
+.nav { display: flex; justify-content: space-between; }
+.hero { grid-template-rows: auto 1fr auto; }
+
+/* masks need room for descenders (g, p, y) so letters never get clipped */
+.w-mask { padding: 0.06em 0.02em 0.26em; margin: -0.06em -0.02em -0.26em; }
+.hero__name .line { overflow: visible; }
+.marquee { padding: 0.06em 0 0.16em; }
+.case-hero__label { display: inline-flex; gap: 2.4rem; }
+
+/* brand websites: swipe, shift-scroll, drag or use the arrows */
+.web-show__pin { min-height: 0; padding: var(--section-y) 0 clamp(48px, 6vw, 96px); overflow: visible; }
+.web-show__track {
+  width: auto; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
+  padding-bottom: 8px; cursor: grab; user-select: none; -webkit-user-select: none;
+  scrollbar-width: none;
+}
+.web-show__track::-webkit-scrollbar { display: none; }
+.web-show__track > * { scroll-snap-align: start; }
+.web-show__track::after { content: ''; flex: 0 0 1px; }
+.web-show__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.web-show__track.is-dragging a { pointer-events: none; }
+.web-show__track img { -webkit-user-drag: none; user-select: none; }
+.webcard { --w: clamp(300px, min(46vw, 82vh), 860px); }
+.hs-controls { display: flex; align-items: center; gap: 10px; padding: clamp(20px, 2.4vw, 36px) var(--gutter) 0; }
+.hs-progress { flex: 1; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.hs-progress span { display: block; height: 100%; width: 100%; background: var(--fg); transform-origin: left; transform: scaleX(0.1); transition: transform 0.25s linear; }
+.hs-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); font-size: 1.1rem; transition: background-color 0.3s, color 0.3s, opacity 0.3s; }
+.hs-btn:hover { background: var(--fg); color: var(--bg); }
+.hs-btn[disabled] { opacity: 0.35; pointer-events: none; }
+@media (max-width: 760px) {
+  .web-show__track { flex-direction: row; width: auto; gap: 16px; }
+  .webcard { --w: 84vw; }
+  .web-show__end { width: 70vw; }
+}
+
+.contact .contact__lead { margin-top: 1.4rem; }
